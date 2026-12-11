@@ -2,26 +2,19 @@ let gameTime = 0, dialog = null, camIsoX = 0, camIsoY = 0, camZoom = 0.78, spawn
 const monsters = [], props = [];
 
 for (let i = 0; i < 30; i++) {
-  const rx = campX + 100 + Math.random() * (worldW - campX - 200);
-  const ry = 120 + Math.random() * (worldH - 240);
+  const rx = campX + 100 + Math.random() * (worldW - campX - 200), ry = 120 + Math.random() * (worldH - 240);
   if (rx > shack.x - 100 && rx < shack.x + shack.w + 100 && ry > shack.y - 100 && ry < shack.y + shack.h + 100) continue;
   props.push({ x: rx, y: ry, type: i % 3 === 0 ? 1 : 0 });
 }
 
 function spawnMonster(type) {
-  let mx = campX + 200 + Math.random() * (worldW - campX - 320);
-  let my = 160 + Math.random() * (worldH - 320);
+  let mx = campX + 200 + Math.random() * (worldW - campX - 320), my = 160 + Math.random() * (worldH - 320);
   if (mx > shack.x - 40 && mx < shack.x + shack.w + 40 && my > shack.y - 40 && my < shack.y + shack.h + 40) mx = campX + 250;
-  monsters.push({
-    x: mx, y: my, type, hp: type === 0 ? 55 : 110, maxHp: type === 0 ? 55 : 110,
-    speed: type === 0 ? 150 : 105, dmg: type === 0 ? 10 : 18,
-    r: type === 0 ? 22 : 26, mentalRes: type === 0 ? 35 : 85, sleep: 0, cd: 0
-  });
+  monsters.push({ x: mx, y: my, type, hp: type === 0 ? 55 : 110, maxHp: type === 0 ? 55 : 110, speed: type === 0 ? 150 : 105, dmg: type === 0 ? 10 : 18, r: type === 0 ? 22 : 26, mentalRes: type === 0 ? 35 : 85, sleep: 0, cd: 0 });
 }
 for (let i = 0; i < 5; i++) spawnMonster(0);
 for (let i = 0; i < 4; i++) spawnMonster(1);
 
-// Общая проверка стен лачуги для игрока И монстров
 function blocksShackWall(x1, y1, x2, y2) {
   if (shack.doorOpen) return false;
   const in1 = x1 > shack.x && x1 < shack.x + shack.w && y1 > shack.y && y1 < shack.y + shack.h;
@@ -32,29 +25,24 @@ function blocksShackWall(x1, y1, x2, y2) {
 function gainXp(amt) {
   p.xp += Math.round(amt * (1 + p.expBonus));
   if (p.xp >= p.maxXp) {
-    p.xp -= p.maxXp; p.lvl++; p.maxXp = Math.floor(p.maxXp * 1.4);
+    p.xp -= p.maxXp; p.lvl++; p.skillPts++; p.maxXp = Math.floor(p.maxXp * 1.4);
     p.maxHp += 30; p.maxMp += 35; p.hp = p.maxHp; p.mp = p.maxMp; p.msg += 15; p.mental += 12;
-    floats.push({ x: p.x, y: p.y, text: 'УРОВЕНЬ ' + p.lvl + '!', color: '#ff0', life: 1.4 });
+    floats.push({ x: p.x, y: p.y, text: 'УРОВЕНЬ ' + p.lvl + ' (+1 очко навыка)', color: '#ff0', life: 1.5 });
   }
   saveSlot();
 }
 
 function dmgEnemy(m, dmg, color = '#fff') {
-  m.hp -= dmg;
-  floats.push({ x: m.x, y: m.y, text: '-' + Math.max(1, Math.round(dmg)), color, life: 0.9 });
+  m.hp -= dmg; floats.push({ x: m.x, y: m.y, text: '-' + Math.max(1, Math.round(dmg)), color, life: 0.9 });
   if (m === olher) {
     if (olher.hp <= 0 && !olher.dead) {
-      olher.dead = true; olher.active = false; questState = 5;
-      gainXp(120); floats.push({ x: p.x, y: p.y, text: 'Ольхер повержен! К Захиру!', color: '#ffd700', life: 2.0 });
+      olher.dead = true; olher.active = false; questState = 5; gainXp(120);
+      floats.push({ x: p.x, y: p.y, text: 'Ольхер повержен! К Захиру!', color: '#ffd700', life: 2.0 });
       saveSlot();
     }
     return;
   }
-  if (m.hp <= 0) {
-    const idx = monsters.indexOf(m);
-    if (idx !== -1) monsters.splice(idx, 1);
-    gainXp(m.type === 1 ? 40 : 22);
-  }
+  if (m.hp <= 0) { const idx = monsters.indexOf(m); if (idx !== -1) monsters.splice(idx, 1); gainXp(m.type === 1 ? 40 : 22); }
 }
 
 function getInteractTarget() {
@@ -74,7 +62,7 @@ function doInteract(t) {
     else if (questState === 3 || questState === 4) dialog = { title: 'Захир', text: 'Лачуга Ольхера к юго-востоку от ворот.' };
     else if (questState === 5) {
       questState = 6; p.gold += 100; gainXp(300);
-      addItem({ id: 'scarf', name: 'Шарф Странника', w: 3, h: 1, color: '#c48f3b', desc: '+5 Броня, +5 Ловк, +5% Опыт', type: 'scarf' });
+      addItem({ id: 'scarf', name: 'Шарф Странника', w: 3, h: 1, color: '#c48f3b', slot: 'neck', type: 'scarf' });
       dialog = { title: 'Захир', text: 'Спасибо! Вот 100 золота и мой Шарф Странника (в инвентаре).' };
     } else dialog = { title: 'Захир', text: 'Пески помнят твою доблесть, путник.' };
     saveSlot();
@@ -93,16 +81,16 @@ function updateGame(dt) {
   p.mp = Math.min(p.maxMp, p.mp + 12 * regenMult * dt);
   p.hp = Math.min(p.maxHp, p.hp + 1.5 * regenMult * dt);
 
-  if (!dialog && !invOpen && !shopOpen && sk.sight.active <= 0 && (mvX || mvY)) {
+  if (!dialog && !invOpen && !shopOpen && !skillOpen && sk.sight.active <= 0 && (mvX || mvY)) {
     const wxM = mvX + mvY, wyM = mvY - mvX, len = Math.hypot(wxM, wyM) || 1;
-    const nx = Math.max(50, Math.min(worldW - 50, p.x + (wxM / len) * p.speed * dt));
-    const ny = Math.max(50, Math.min(worldH - 50, p.y + (wyM / len) * p.speed * dt));
+    p.fx = wxM / len; p.fy = wyM / len;
+    const nx = Math.max(50, Math.min(worldW - 50, p.x + p.fx * p.speed * dt));
+    const ny = Math.max(50, Math.min(worldH - 50, p.y + p.fy * p.speed * dt));
     if (!blocksShackWall(p.x, p.y, nx, ny)) { p.x = nx; p.y = ny; }
   }
 
   camZoom += ((sk.sight.active > 0 ? 0.42 : 0.78) - camZoom) * 0.12;
   const pIso = toIso(p.x, p.y); camIsoX = pIso.x; camIsoY = pIso.y;
-
   updateSkills(dt);
 
   if (olher.active && !olher.dead) {
@@ -142,7 +130,7 @@ function updateGame(dt) {
       if (d > m.r + 24) {
         const nx = Math.max(campX + 20, m.x + ((p.x - m.x) / d) * m.speed * dt);
         const ny = Math.max(50, Math.min(worldH - 50, m.y + ((p.y - m.y) / d) * m.speed * dt));
-        if (!blocksShackWall(m.x, m.y, nx, ny)) { m.x = nx; m.y = ny; } // Монстры не проходят сквозь стены!
+        if (!blocksShackWall(m.x, m.y, nx, ny)) { m.x = nx; m.y = ny; }
       } else if (m.cd <= 0 && p.x > campX) {
         m.cd = 1.1;
         const dmg = Math.max(1, m.dmg * (1 - p.def * 0.005 - (sk.negate.buff > 0 ? 0.05 : 0)));

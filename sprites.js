@@ -9,95 +9,108 @@ function makeSprite(grid, pal, px = 4) {
   return c;
 }
 
-// Детализированный человеческий череп (6 граней вращения)
-const skPal = { W: '#e5ddd0', M: '#bfb5a6', G: '#7a7066', D: '#3d342e', K: '#080406', R: '#b81414' };
+const skPal = { W: '#ebe3d5', M: '#c2b6a5', G: '#7d7266', D: '#3e352e', K: '#080406', R: '#c21414' };
 const skullFrames = [
-  makeSprite([ // 0: Фронт
-    '....WWWWWW....','..WWWWWWWWWW..','.WWWWWWWWWWWW.','.WWWMMWWMMWWW.',
-    '.WWKKKKWWKKKK.','.WWKRRKWWKRRK.','.WWKKKKWWKKKK.','.WWWMMKWWKMMW.',
-    '..WWWWKWWKWWW.','..MMWWWWWWWWMM','...GMWWWWWWMG.','....GGGGGGGG..',
-    '....GW.WW.WG..','....GW.WW.WG..','.....GGGGGG...'
+  makeSprite([
+    '....WWWWWW....','..WWWWWWWWWW..','.WWWWWWWWWWWW.','.WWWMMWWMMWWW.','.WWKKKKWWKKKK.',
+    '.WWKRRKWWKRRK.','.WWKKKKWWKKKK.','.WWWMMKWWKMMW.','..WWWWKWWKWWW.','..MMWWWWWWWWMM',
+    '...GMWWWWWWMG.','....GGGGGGGG..','....GW.WW.WG..','....GW.WW.WG..','.....GGGGGG...'
   ], skPal, 14),
-  makeSprite([ // 1: Поворот вправо 30°
-    '.....WWWWWW...','...WWWWWWWWWW.','..WWWWWWWWWWWW','..WWWWMMWWMMWW',
-    '..WWKKKKWWKKKK','..WWKRRKWWKRRK','..WWKKKKWWKKKK','...WWWMMKWWKMW',
-    '...WWWWWKWWKWW','...MMWWWWWWWWM','....GMWWWWWWMG','.....GGGGGGGG.',
-    '.....GW.WW.WG.','.....GW.WW.WG.','......GGGGGG..'
+  makeSprite([
+    '.....WWWWWW...','...WWWWWWWWWW.','..WWWWWWWWWWWW','..WWWWMMWWMMWW','..WWKKKKWWKKKK',
+    '..WWKRRKWWKRRK','..WWKKKKWWKKKK','...WWWMMKWWKMW','...WWWWWKWWKWW','...MMWWWWWWWWM',
+    '....GMWWWWWWMG','.....GGGGGGGG.','.....GW.WW.WG.','.....GW.WW.WG.','......GGGGGG..'
   ], skPal, 14),
-  makeSprite([ // 2: Поворот 60°
-    '......WWWWWW..','....WWWWWWWWW.','...WWWWWWWWWWW','...WWWWWWMMWWK',
-    '...WWWWKKKKWWK','...WWWWKRRKWWK','...WWWWKKKKWWK','....WWWWMMKWW.',
-    '....WWWWWWKWW.','....MMWWWWWWW.','.....GMWWWWWG.','......GGGGGGG.',
-    '......GW.WW.G.','......GGGGGG..','..............'
+  makeSprite([
+    '......WWWWWW..','....WWWWWWWWW.','...WWWWWWWWWWW','...WWWWWWMMWWK','...WWWWKKKKWWK',
+    '...WWWWKRRKWWK','...WWWWKKKKWWK','....WWWWMMKWW.','....WWWWWWKWW.','....MMWWWWWWW.',
+    '.....GMWWWWWG.','......GGGGGGG.','......GW.WW.G.','......GGGGGG..','..............'
   ], skPal, 14),
-  makeSprite([ // 3: Профиль
-    '.....WWWWW....','...WWWWWWWW...','..WWWWWWWWWW..','..WWWWWWWWWK..',
-    '..WWWWWWKKKK..','..WWWWWWKRRK..','..WWWWWWKKKK..','...WWWWWWMW...',
-    '...WWWWWWWW...','....MMWWWWW...','.....GMWWWG...','......GGGGG...',
-    '......GWWWG...','......GGGGG...','..............'
+  makeSprite([
+    '.....WWWWW....','...WWWWWWWW...','..WWWWWWWWWW..','..WWWWWWWWWK..','..WWWWWWKKKK..',
+    '..WWWWWWKRRK..','..WWWWWWKKKK..','...WWWWWWMW...','...WWWWWWWW...','....MMWWWWW...',
+    '.....GMWWWG...','......GGGGG...','......GWWWG...','......GGGGG...','..............'
   ], skPal, 14),
-  makeSprite([ // 4: Поворот влево 60°
-    '..WWWWWW......','.WWWWWWWWW....','WWWWWWWWWWW...','KWWMMWWWWWW...',
-    'KWWKKKKWWWW...','KWWKRRKWWWW...','KWWKKKKWWWW...','.WWKMMWWWW....',
-    '.WWKWWWWWW....','.WWWWWWWMM....','.GWWWWWMG.....','.GGGGGGG......',
-    '.G.WW.WG......','..GGGGGG......','..............'
+  makeSprite([
+    '..WWWWWW......','.WWWWWWWWW....','WWWWWWWWWWW...','KWWMMWWWWWW...','KWWKKKKWWWW...',
+    'KWWKRRKWWWW...','KWWKKKKWWWW...','.WWKMMWWWW....','.WWKWWWWWW....','.WWWWWWWMM....',
+    '.GWWWWWMG.....','.GGGGGGG......','.G.WW.WG......','..GGGGGG......','..............'
   ], skPal, 14),
-  makeSprite([ // 5: Поворот влево 30°
-    '...WWWWWW.....','.WWWWWWWWWW...','WWWWWWWWWWWW..','WWMMWWMMWWWW..',
-    'KKKKWWKKKKWW..','KRRKWWKRRKWW..','KKKKWWKKKKWW..','WMKWWKMMWWW...',
-    'WWKWWKWWWWW...','MWWWWWWWWMM...','GMWWWWWWMG....','.GGGGGGGG.....',
-    '.GW.WW.WG.....','.GW.WW.WG.....','..GGGGGG......'
+  makeSprite([
+    '...WWWWWW.....','.WWWWWWWWWW...','WWWWWWWWWWWW..','WWMMWWMMWWWW..','KKKKWWKKKKWW..',
+    'KRRKWWKRRKWW..','KKKKWWKKKKWW..','WMKWWKMMWWW...','WWKWWKWWWWW...','MWWWWWWWWMM...',
+    'GMWWWWWWMG....','.GGGGGGGG.....','.GW.WW.WG.....','.GW.WW.WG.....','..GGGGGG......'
   ], skPal, 14)
 ];
 
+// Детализированные 14x15 модели персонажей, NPC, мобов и окружения
 const SPR = {
   mage: makeSprite([
-    '...BBBB...','..BBBBBB..','..BSSSSB..','..BRKKRB..','...BBBB...','.GBBBBBBB.',
-    'GYBBBBBBBB','G.BBBBBB..','..BB..BB..','..KK..KK..'
-  ], { B:'#244fa8', S:'#e8be90', R:'#66ccff', K:'#121218', G:'#ffd700', Y:'#6e421f' }, 4),
+    '.....BBBB.....','....BBBBBB....','...BBDDDDDB...','...BSSSSSSB...','...BSKSSKSB...',
+    '....BBBBBB....','..CBBBBBBBB...','.CCBBBBBBBGY..','C..BBBBBB.GY..','...BBBBBB..Y..',
+    '...DDDDDD..Y..','...BBBBBB..Y..','...BB..BB.....','...KK..KK.....'
+  ], { B:'#244fa8', D:'#152f69', C:'#3b76e8', S:'#e8be90', K:'#121218', G:'#44e8ff', Y:'#6e421f' }, 4),
 
   spirit: makeSprite([
-    '...GGGG...','..GCCCCG..','..GSSSSG..','..GKKKKG..','..GGGGGG..','CCGGGGGGSS',
-    'CCGGGGGGSS','.C.GGGG.S.','..GG..GG..','..CC..CC..'
+    '....GGGGGG....','...GCCCCCC...','...GSSSSSSG...','...GSKSSKSG...','...GGGGGGGG...',
+    '.CCGGGGGGGGSS.','CC.GGGGGGGG.SS','...GGGGGGGG...','...GGGGGGGG...','...CCGGGGCC...',
+    '...GG....GG...','...GG....GG...','...CC....CC...'
   ], { G:'#d4af37', C:'#45e6d8', S:'#e8be90', K:'#121218' }, 4),
 
   archer: makeSprite([
-    '...EEEE...','..EEEEEE..','..ESSSSE..','..EKKKKE..','..EEEEEE..','Y.EEEEEE.P',
-    'YYEEEEEEPP','Y.EEEEEE.P','..EE..EE..','..KK..KK..'
-  ], { E:'#246e42', S:'#e8be90', K:'#121218', Y:'#7a4b24', P:'#b56eff' }, 4),
+    '....EEEEEE....','...EEEEEEEE...','...ESSSSSSE...','...ESKSSKSE...','....EEEEEE....',
+    '.Y.EEEEEEEE.P.','Y.EEEEEEEEEEP.','Y.EEEEEEEE.PP.','.Y.EEEEEEEE.P.','...EEEEEEEE...',
+    '...EE....EE...','...KK....KK...'
+  ], { E:'#1f663b', S:'#e8be90', K:'#121218', Y:'#7a4b24', P:'#b56eff' }, 4),
 
   hunter: makeSprite([
-    '..D....D..','..DDDDDD..','..DRKKRD..','..DDDDDD..','S.DDDDDD.S','SSDDDDDDSS',
-    '..DDDDDD..','..DD..DD..','..KK..KK..'
-  ], { D:'#4a1418', R:'#ff1e1e', S:'#b8c2cc', K:'#121218' }, 4),
+    '..D......D....','..DDDDDDDD....','..DDRKKRDD....','..DDDDDDDD....','.SDDDDDDDDS...',
+    'SSDDDDDDDDSS..','..DDDDDDDD....','..DDDDDDDD....','...DD..DD.....','...KK..KK.....'
+  ], { D:'#4a1418', R:'#ff1e1e', S:'#c2ccd6', K:'#121218' }, 4),
 
   zahir: makeSprite([
-    '..TTTTTT..','.TTTTTTTT.','..TSSSSST.','..TSKKKST.','..TTTTTTT.','..OOOOOOO.',
-    '.OOOOOOOO.','..OOOOOOO.','..OO..OO..','..KK..KK..'
-  ], { T:'#d9c298', S:'#8f5934', K:'#1a120d', O:'#bfa373' }, 4),
+    '...TTTTTTTT...','..TTTTTTTTTT..','..TTSSSSSSTT..','..TTSKSSKSTT..','...TTTTTTTT...',
+    '..OOOOOOOOOO..','.OOOOOOOOOOOO.','..OOOOOOOOOO..','..OOO.OO.OOO..','...OO....OO...',
+    '...KK....KK...'
+  ], { T:'#e0c99d', S:'#8f5934', K:'#1a120d', O:'#bfa373' }, 4),
 
   akara: makeSprite([
-    '...PPPP...','..PPPPPP..','..PSSSSP..','...PPPP...','..PPPPPP..','.PPPPPPPP.',
-    '..PPPPPP..','..PP..PP..'
-  ], { P:'#7d285c', S:'#e8be90' }, 4),
+    '....PPPPPP....','...PPPPPPPP...','...PSSSSSSP...','...PSKSSKSP...','....PPPPPP....',
+    '..PPPPPPPPPP..','.PPPPPPPPPPPP.','..PPPPPPPPPP..','...PPPPPPPP...','...PP....PP...',
+    '...KK....KK...'
+  ], { P:'#7d285c', S:'#e8be90', K:'#181014' }, 4),
 
   olher: makeSprite([
-    '...BBBB...','..BBBBBB..','..BSSSSB..','..BKKKKB..','..RRRRRR.A','.RRRRRRRAA',
-    '.RRRRRRR.Y','..BBBBBB.Y','..BB..BB..','..KK..KK..'
+    '....BBBBBB....','...BBBBBBBB...','...BSSSSSSB...','...BSKSSKSB...','...RRRRRRRR.AA',
+    '..RRRRRRRRRAAA','..RRRRRRRRR.YA','...BBBBBBBB.Y.','...BBBBBBBB.Y.','...BB....BB...',
+    '...KK....KK...'
   ], { B:'#5c3d28', S:'#e0b284', K:'#2b1a10', R:'#8a2424', A:'#c2ccd6', Y:'#6e421f' }, 5),
 
   fallen: makeSprite([
-    '.R......R.','..RRRRRR..','..RYYRYY..','..RRRRRR..','.RRRRRRRR.','.R.RRRR.R.','...RRRR...','..RR..RR..'
+    '.R........R...','..RRRRRRRR....'..replace('R','R'),'..RRYYRRYY....','..RRRRRRRR....',
+    '.RRRRRRRRRR...','.R.RRRRRR.R...','...RRRRRR.....','...RR..RR.....'
   ], { R:'#a8241e', Y:'#ffcc22' }, 4),
 
   skel: makeSprite([
-    '...WWWW...','..WWWWWW..','..WKWWKW..','...WWWW...','.C.WWWW.S.','.CWWWWWWSS','...W..W...','..WW..WW..'
-  ], { W:'#d8d4c5', K:'#121212', C:'#666670', S:'#9ab0c4' }, 4),
+    '....WWWWWW....','...WWWWWWWW...','...WWKWWKWW...','....WWWWWW....','..C.WWWWWW.S..',
+    '.CCWWWWWWWWSS.','..C.WWWWWW.S..','....WW..WW....','...WWW..WWW...'
+  ], { W:'#dbd7c8', K:'#121212', C:'#666670', S:'#9ab0c4' }, 4),
 
   tree: makeSprite([
-    '...GGGG...','..GGGGGG..','.GGGGGGGG.','.GGDGGDGG.','..GGGGGG..','...BBBB...','..BBBBBB..'
-  ], { G:'#17381c', D:'#0f2412', B:'#472c18' }, 6),
+    '....GGGGGG....','...GGGGGGGG...','..GGGGGGGGGG..','.GGDGGDGGDGGG.','..GGGGGGGGGG..',
+    '...GGGGGGGG...','....BBBBBB....','....BBBBBB....','...BBBBBBBB...'
+  ], { G:'#17381c', D:'#0c1f0f', B:'#472c18' }, 6),
 
-  rock: makeSprite(['..LLLL...','.LLLLLL..','LLDDDDLL.','LDDDDDDDL','.DDDDDDD.'], { L:'#575761', D:'#36363d' }, 5),
-  clue: makeSprite(['.RR..','RRRR.','RRRRR','.RRR.','..R..'], { R:'#9e1111' }, 5)
+  rock: makeSprite([
+    '...LLLLLL.....','..LLLLLLLL....','.LLDDDDDDLL...','LLDDDDDDDDDL..','.DDDDDDDDDD...'
+  ], { L:'#575761', D:'#36363d' }, 5),
+
+  clue: makeSprite(['.RR..','RRRR.','RRRRR','.RRR.','..R..'], { R:'#a81414' }, 5),
+
+  // Реалистичный силуэт манекена для инвентаря Diablo 2
+  mannequin: makeSprite([
+    '.....SSSS.....','....SSSSSS....','....SSSSSS....','.....SSSS.....','...MMMMMMMM...',
+    '..MMMMMMMMMM..','.MM.MMMMMM.MM.','.MM.MMMMMM.MM.','.S..MMMMMM..S.','....MMMMMM....',
+    '....MM..MM....','....MM..MM....','....MM..MM....','...SSS..SSS...'
+  ], { S:'#4d423a', M:'#382f2a' }, 8)
 };
