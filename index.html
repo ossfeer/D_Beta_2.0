@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>DiaBeta 2.0</title>
+<title>DiaBeta 2.1</title>
 <style>
-  html, body { margin: 0; padding: 0; overflow: hidden; background: #090608; touch-action: none; user-select: none; -webkit-user-select: none; }
+  html, body { margin: 0; padding: 0; overflow: hidden; background: #080507; touch-action: none; user-select: none; -webkit-user-select: none; }
   canvas { display: block; width: 100vw; height: 100vh; touch-action: none; image-rendering: pixelated; }
 </style>
 </head>
@@ -15,7 +15,7 @@
 const canvas = document.getElementById('game');
 const ctx = canvas.getContext('2d');
 let W = 1280, H = 720, s = 1;
-let btns = [], btnInt = {}, btnInv = {}, btnResp = {};
+let btns = [], beltRects = [], btnInt = {}, btnInv = {}, btnSk = {}, btnResp = {};
 
 function resize() {
   const dpr = window.devicePixelRatio || 1;
@@ -24,16 +24,26 @@ function resize() {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.imageSmoothingEnabled = false;
   s = H / 720;
-  const r = 34 * s;
+  const r = 30 * s;
   btns = [
-    { id: 0, name: 'Слеза',  x: W - 300 * s, y: H - 72 * s,  r, col: '#9e2214' },
-    { id: 1, name: 'Сон',    x: W - 215 * s, y: H - 72 * s,  r, col: '#4b2375' },
-    { id: 2, name: 'Взор',   x: W - 130 * s, y: H - 72 * s,  r, col: '#3b6170' },
-    { id: 3, name: 'Отриц.', x: W - 258 * s, y: H - 152 * s, r, col: '#997a1e' },
-    { id: 4, name: 'Мельн.', x: W - 172 * s, y: H - 152 * s, r, col: '#1f6e5e' }
+    // Нижний ряд (5 спец. навыков)
+    { id: 0, name: 'Слеза',   x: W - 345 * s, y: H - 62 * s,  r, col: '#9e2214' },
+    { id: 1, name: 'Сон',     x: W - 275 * s, y: H - 62 * s,  r, col: '#4b2375' },
+    { id: 2, name: 'Взор',    x: W - 205 * s, y: H - 62 * s,  r, col: '#3b6170' },
+    { id: 3, name: 'Отриц.',  x: W - 135 * s, y: H - 62 * s,  r, col: '#997a1e' },
+    // Верхний ряд (Мельница + 3 базовых навыка)
+    { id: 4, name: 'Мельн.',  x: W - 310 * s, y: H - 134 * s, r, col: '#1f6e5e' },
+    { id: 6, name: 'Искра',   x: W - 240 * s, y: H - 134 * s, r, col: '#c44d16' },
+    { id: 7, name: 'Рывок',   x: W - 170 * s, y: H - 134 * s, r, col: '#2d5b88' },
+    { id: 5, name: 'Удар',    x: W - 125 * s, y: H - 205 * s, r: 34 * s, col: '#782222' }
   ];
-  btnInt  = { x: W - 215 * s, y: H - 235 * s, r: 36 * s };
-  btnInv  = { x: W - 85 * s,  y: 44 * s, w: 68 * s, h: 42 * s };
+  // 4 ячейки пояса быстрого доступа снизу по центру
+  const bw = 46 * s, gap = 8 * s, startBx = W / 2 - (4 * bw + 3 * gap) / 2;
+  beltRects = [0, 1, 2, 3].map(i => ({ i, x: startBx + i * (bw + gap), y: H - 72 * s, w: bw, h: bw }));
+
+  btnInt  = { x: W - 220 * s, y: H - 225 * s, r: 36 * s };
+  btnInv  = { x: W - 90 * s,  y: 22 * s, w: 72 * s, h: 40 * s };
+  btnSk   = { x: W - 172 * s, y: 22 * s, w: 72 * s, h: 40 * s };
   btnResp = { x: W / 2 - 140 * s, y: H / 2 + 40 * s, w: 280 * s, h: 70 * s };
 }
 window.addEventListener('resize', resize);
