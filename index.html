@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>DiaBeta 2.0</title>
+<style>
+  html, body { margin: 0; padding: 0; overflow: hidden; background: #090608; touch-action: none; user-select: none; -webkit-user-select: none; }
+  canvas { display: block; width: 100vw; height: 100vh; touch-action: none; image-rendering: pixelated; }
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<script>
+const canvas = document.getElementById('game');
+const ctx = canvas.getContext('2d');
+let W = 1280, H = 720, s = 1;
+let btns = [], btnInt = {}, btnInv = {}, btnResp = {};
+
+function resize() {
+  const dpr = window.devicePixelRatio || 1;
+  W = window.innerWidth; H = window.innerHeight;
+  canvas.width = W * dpr; canvas.height = H * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.imageSmoothingEnabled = false;
+  s = H / 720;
+  const r = 34 * s;
+  btns = [
+    { id: 0, name: 'Слеза',  x: W - 300 * s, y: H - 72 * s,  r, col: '#9e2214' },
+    { id: 1, name: 'Сон',    x: W - 215 * s, y: H - 72 * s,  r, col: '#4b2375' },
+    { id: 2, name: 'Взор',   x: W - 130 * s, y: H - 72 * s,  r, col: '#3b6170' },
+    { id: 3, name: 'Отриц.', x: W - 258 * s, y: H - 152 * s, r, col: '#997a1e' },
+    { id: 4, name: 'Мельн.', x: W - 172 * s, y: H - 152 * s, r, col: '#1f6e5e' }
+  ];
+  btnInt  = { x: W - 215 * s, y: H - 235 * s, r: 36 * s };
+  btnInv  = { x: W - 85 * s,  y: 44 * s, w: 68 * s, h: 42 * s };
+  btnResp = { x: W / 2 - 140 * s, y: H / 2 + 40 * s, w: 280 * s, h: 70 * s };
+}
+window.addEventListener('resize', resize);
+resize();
+</script>
+<script src="data.js"></script>
+<script src="sprites.js"></script>
+<script src="skills.js"></script>
+<script src="world.js"></script>
+<script src="ui.js"></script>
+<script>
+let last = performance.now();
+function loop(now) {
+  const dt = Math.min(0.05, (now - last) / 1000);
+  last = now;
+  if (screenMode === 'game') { updateGame(dt); drawGame(); }
+  else { updateMenu(dt); drawMenu(); }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
