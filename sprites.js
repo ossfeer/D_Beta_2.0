@@ -87,7 +87,7 @@ const SPR = {
   ], { B:'#5c3d28', S:'#e0b284', K:'#2b1a10', R:'#8a2424', A:'#c2ccd6', Y:'#6e421f' }, 5),
 
   fallen: makeSprite([
-    '.R........R...','..RRRRRRRR....'..replace('R','R'),'..RRYYRRYY....','..RRRRRRRR....',
+    '.R........R...','..RRRRRRRR....','..RRYYRRYY....','..RRRRRRRR....',
     '.RRRRRRRRRR...','.R.RRRRRR.R...','...RRRRRR.....','...RR..RR.....'
   ], { R:'#a8241e', Y:'#ffcc22' }, 4),
 
